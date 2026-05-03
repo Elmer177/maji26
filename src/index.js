@@ -11,7 +11,6 @@
 import { Player } from "textalive-app-api";
 
 // 単語が発声されていたら #text に表示する
-// Show words being vocalized in #text
 const animateWord = function (now, unit) {
   if (unit.contains(now)) {
     document.querySelector("#text").textContent = unit.text;
@@ -19,8 +18,7 @@ const animateWord = function (now, unit) {
 };
 
 // TextAlive Player を作る
-// Instantiate a TextAlive Player instance
-const player = new Player({
+export const player = new Player({
   app: {
     token: "1HJzpsZ11CfoUPrr",
   },
@@ -133,11 +131,19 @@ function onVideoReady(v) {
   songSpan.textContent = player.data.song.name;
 
   // 定期的に呼ばれる各単語の "animate" 関数をセットする
-  // Set "animate" function
-  let w = player.video.firstWord;
-  while (w) {
-    w.animate = animateWord;
-    w = w.next;
+
+  // 単語ver
+  // let w = player.video.firstWord;
+  // while (w) {
+  //   w.animate = animateWord;
+  //   w = w.next;
+  // }
+
+  // フレーズver
+  let p = player.video.firstPhrase;
+  while (p) {
+    p.animate = animateWord;
+    p = p.next;
   }
 }
 
@@ -188,3 +194,36 @@ function onPause() {
 function onStop() {
   document.querySelector("#text").textContent = "-";
 }
+
+
+
+// // キーボードが押された
+// window.addEventListener("keydown", (event) => {
+//   // スペースキー以外は無視
+//   if (event.code!== "Space") return;
+
+//   // キーが押された瞬間の楽曲の再生位置を取得
+//   const inputTime = player.timer.position;
+
+//   // その時刻に最も近いビートの情報を取得
+//   const beat = player.findBeat(inputTime);
+
+//   if (beat) {
+//     // ビートの開始時刻との誤差を計算
+//     const diff = Math.abs(inputTime - beat.startTime);
+
+//     // コンソールに結果を表示
+//     console.log(`判定時刻: ${inputTime.toFixed(0)}ms`);
+//     console.log(`目標時刻: ${beat.startTime.toFixed(0)}ms`);
+//     console.log(`誤差: ${diff.toFixed(0)}ms`);
+
+//     // 簡易的な判定表示
+//     if (diff < 50) {
+//       console.log("結果: ✨ PERFECT ✨");
+//     } else if (diff < 150) {
+//       console.log("結果: GOOD");
+//     } else {
+//       console.log("結果: MISS...");
+//     }
+//   }
+// });

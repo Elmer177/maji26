@@ -79,3 +79,9 @@
 #control > button:last-child {
   margin-right: 0;
 }
+
+#lyrics {
+  font-size: 6em;
+  width: 100%;
+  text-align: center;
+}
